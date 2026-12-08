@@ -1,0 +1,29 @@
+{
+  "month": "Dezembro 2026",
+  "endDate": "Até 4 de janeiro de 2027",
+  "availabilityText": "Disponíveis para adicionar à biblioteca de 1 de dezembro de 2026 a 4 de janeiro de 2027. É necessária uma subscrição PlayStation Plus ativa para jogar.",
+  "sourceUrl": "https://blog.playstation.com/2026/11/25/playstation-plus-monthly-games-for-december-tony-hawks-pro-skater-34-dragon-ball-xenoverse-2-amnesia-the-bunker",
+  "games": [
+    {
+      "title": "Tony Hawk’s Pro Skater 3+4 – Cross-Gen Edition",
+      "platform": "PS5 + PS4 · PS PLUS",
+      "description": "A edição Cross-Gen de Tony Hawk’s Pro Skater 3+4.",
+      "image": "https://blog.playstation.com/tachyon/2026/11/393a7151bd4ebdcfaec45d08f6598f81ccc842af-scaled.jpg?fit=1024%2C1024",
+      "storeUrl": "https://store.playstation.com/pt-pt/search/tony%20hawk%27s%20pro%20skater%203%2B4"
+    },
+    {
+      "title": "Dragon Ball Xenoverse 2",
+      "platform": "PS5 + PS4 · PS PLUS",
+      "description": "Cria a tua personagem e participa em batalhas no universo Dragon Ball.",
+      "image": "https://blog.playstation.com/tachyon/2026/11/31b101a1fe6a6fcebcb2cb8afb3e7a50013465da-scaled.jpg?fit=1024%2C1024",
+      "storeUrl": "https://store.playstation.com/pt-pt/search/dragon%20ball%20xenoverse%202"
+    },
+    {
+      "title": "Amnesia: The Bunker",
+      "platform": "PS4 · PS PLUS",
+      "description": "Jogo mensal incluído na versão PS4. Não é uma versão nativa de PS5.",
+      "image": "https://blog.playstation.com/tachyon/2026/11/2bb62e662b96a987bd43c0d685c1f7fb65109a19-scaled.jpg?fit=1024%2C1024",
+      "storeUrl": "https://store.playstation.com/pt-pt/search/amnesia%20the%20bunker"
+    }
+  ]
+}
