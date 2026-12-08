@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: "0 10 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_steam.py"
+      - "scripts/update_pc_extra.py"
+      - "scripts/update_psplus.py"
+      - ".github/workflows/update-psplus.yml"
 
 permissions:
   contents: write
