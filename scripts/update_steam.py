@@ -5,7 +5,6 @@ import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -100,12 +99,6 @@ def main():
             # Uma simples página grátis não chega: exige a frase Free to Keep.
             # Isto exclui Free-to-Play e fins de semana gratuitos.
             if not deadline_match:
-                continue
-
-            # Confirma que o produto é um jogo completo, não software ou DLC.
-            type_node = page_soup.select_one('meta[property="og:type"]')
-            page_type = (type_node.get("content", "") if type_node else "").lower()
-            if page_type and "game" not in page_type:
                 continue
 
             title_node = page_soup.select_one('meta[property="og:title"]')
