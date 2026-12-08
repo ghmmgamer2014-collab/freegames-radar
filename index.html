@@ -323,7 +323,7 @@ function render(){
           :""}
 
         <div class="content">
-          <div class="platform">${label}</div>
+          <div class="platform">${label}${g.source?" · "+esc(g.source):""}</div>
 
           <h2>${esc(g.title)}</h2>
 
@@ -368,14 +368,19 @@ async function load(){
 
     const results=await Promise.allSettled([
       fetchPlatform("pc"),
-      fetchPlatform("ps5")
+      fetchPlatform("ps5"),
+      fetch("./pc-extra.json?ts="+Date.now(),{cache:"no-store"})
+        .then(r=>{if(!r.ok)throw new Error("Epic extra indisponível");return r.json();})
+        .then(data=>Array.isArray(data.games)?data.games:[])
     ]);
 
     const all=[];
 
     results.forEach(r=>{
-      if(r.status==="fulfilled")
-        all.push(...r.value);
+      if(r.status==="fulfilled"){
+        const value=Array.isArray(r.value)?r.value:[];
+        all.push(...value);
+      }
     });
 
     const unique=new Map(
@@ -386,13 +391,13 @@ async function load(){
       String(g.type||"game").toLowerCase()==="game"
     );
 
-    if(results.every(r=>r.status==="rejected"))
-      throw new Error("As duas consultas falharam");
+    if(results.slice(0,2).every(r=>r.status==="rejected"))
+      throw new Error("As consultas GamerPower falharam");
 
     render();
 
     if(results.some(r=>r.status==="rejected"))
-      statusEl.textContent+=" (Uma das fontes não respondeu.)";
+      statusEl.textContent+=" (Uma ou mais fontes não responderam.)";
 
   }catch(e){
 
