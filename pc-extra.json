@@ -1,5 +1,18 @@
 {
   "source": "Epic Games Store",
-  "updatedAt": null,
-  "games": []
+  "updatedAt": "2026-12-08T21:02:02.395672+00:00",
+  "games": [
+    {
+      "id": "epic-72bd05148adb4e2cacb8b2efaa4c0297",
+      "title": "Strange Antiquities",
+      "platform": "PC",
+      "type": "game",
+      "worth": "100% de desconto",
+      "description": "Strange Antiquities is a game set in Undermere, where you explore occult artifacts and solve dark mysteries. As an apprentice thaumaturge, you'll identify magical items and help townsfolk. A sequel to Strange Horticulture, it blends exploration to uncover strange secrets.",
+      "thumbnail": "https://cdn1.epicgames.com/spt-assets/d0e3b7c3690c485ca7a435d298262ab2/strange-antiquities-1kl5s.png",
+      "end_date": "2026-12-10 16:00:00",
+      "open_giveaway_url": "https://store.epicgames.com/pt-PT/p/strange-antiquities-e37660",
+      "source": "Epic Games Store"
+    }
+  ]
 }
