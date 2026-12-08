@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Atualiza a lista mensal do PS Plus a partir do feed oficial da PlayStation."""
+"""Atualiza apenas jogos mensais do PS Plus com versão para PS5."""
 import json
 import re
 from pathlib import Path
@@ -15,7 +15,7 @@ HEADERS = {"User-Agent": "FreeGamesRadar/1.0"}
 
 
 def text_of(node):
-    return re.sub(r"\s+", " ", node.get_text(" ", strip=True))
+    return re.sub(r"\\s+", " ", node.get_text(" ", strip=True))
 
 
 def main():
@@ -37,7 +37,8 @@ def main():
     games = []
     for heading in content.find_all(["h2", "h3"]):
         heading_text = text_of(heading)
-        match = re.search(r"\|\s*(PS5\s*,\s*PS4|PS4|PS5)\s*$", heading_text, re.I)
+        # Excluir jogos apenas PS4; aceitar PS5 e PS5 + PS4.
+        match = re.search(r"\|\s*(PS5\s*,\s*PS4|PS5)\s*$", heading_text, re.I)
         if not match:
             continue
 
@@ -57,18 +58,16 @@ def main():
             if description and image_url:
                 break
 
-        platform_text = match.group(1).upper().replace(" ", "")
-        platform = "PS5 + PS4" if platform_text == "PS5,PS4" else platform_text
         games.append({
             "title": title,
-            "platform": platform + " · PS PLUS",
+            "platform": "PS5 · PS PLUS",
             "description": description or "Jogo mensal incluído no PlayStation Plus.",
             "image": urljoin(article.link, image_url) if image_url else "",
             "storeUrl": "https://store.playstation.com/pt-pt/search/" + quote(title),
         })
 
     if not games:
-        raise RuntimeError("O artigo foi encontrado, mas os jogos não foram reconhecidos; psplus.json não será alterado.")
+        raise RuntimeError("Não foram reconhecidos jogos com versão PS5; psplus.json não será alterado.")
 
     month_match = re.search(
         r"for\s+(January|February|March|April|May|June|July|August|September|October|November|December)",
@@ -92,7 +91,7 @@ def main():
         "games": games,
     }
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Atualizado: {data['month']} — {len(games)} jogos.")
+    print(f"Atualizado: {data['month']} — {len(games)} jogos com versão PS5.")
 
 
 if __name__ == "__main__":
