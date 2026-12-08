@@ -176,78 +176,10 @@ a{color:#c6c0ff}
     Disponíveis para adicionar à biblioteca de 1 de dezembro de 2026 a 4 de janeiro de 2027. É necessária uma subscrição PlayStation Plus ativa para jogar.
   </p>
 
-  <div class="grid">
-
-    <!-- TONY HAWK -->
-    <article class="card">
-      <img
-        src="https://blog.playstation.com/tachyon/2026/11/393a7151bd4ebdcfaec45d08f6598f81ccc842af-scaled.jpg?fit=1024%2C1024"
-        alt="Tony Hawk's Pro Skater 3+4"
-        loading="lazy"
-      >
-
-      <div class="content">
-        <div class="platform">PS5 + PS4 · PS PLUS</div>
-        <h2>Tony Hawk’s Pro Skater 3+4 – Edição Cross-Gen</h2>
-        <div class="worth">Incluído no PS Plus</div>
-        <p class="desc">Jogo mensal incluído no alinhamento de dezembro do PlayStation Plus.</p>
-        <div class="end">Disponível até 4 de janeiro de 2027</div>
-        <a class="open"
-           href="https://store.playstation.com/pt-pt/search/tony%20hawk%20pro%20skater%203%204"
-           target="_blank" rel="noopener">
-          Ver na PlayStation Store
-        </a>
-      </div>
-    </article>
-
-    <!-- DRAGON BALL -->
-    <article class="card">
-      <img
-        src="https://blog.playstation.com/tachyon/2026/11/31b101a1fe6a6fcebcb2cb8afb3e7a50013465da-scaled.jpg?fit=1024%2C1024"
-        alt="Dragon Ball Xenoverse 2"
-        loading="lazy"
-      >
-
-      <div class="content">
-        <div class="platform">PS5 + PS4 · PS PLUS</div>
-        <h2>Dragon Ball Xenoverse 2</h2>
-        <div class="worth">Incluído no PS Plus</div>
-        <p class="desc">Jogo mensal incluído no alinhamento de dezembro do PlayStation Plus.</p>
-        <div class="end">Disponível até 4 de janeiro de 2027</div>
-        <a class="open"
-           href="https://store.playstation.com/pt-pt/search/dragon%20ball%20xenoverse%202"
-           target="_blank" rel="noopener">
-          Ver na PlayStation Store
-        </a>
-      </div>
-    </article>
-
-    <!-- AMNESIA -->
-    <article class="card">
-      <img
-        src="https://blog.playstation.com/tachyon/2026/11/2bb62e662b96a987bd43c0d685c1f7fb65109a19-scaled.jpg?fit=1024%2C1024"
-        alt="Amnesia The Bunker"
-        loading="lazy"
-      >
-
-      <div class="content">
-        <div class="platform">PS4 · PS PLUS (NÃO É VERSÃO PS5)</div>
-        <h2>Amnesia: The Bunker</h2>
-        <div class="worth">Incluído no PS Plus</div>
-        <p class="desc">Jogo mensal incluído no alinhamento de dezembro do PlayStation Plus. Esta oferta é para a versão PS4.</p>
-        <div class="end">Disponível até 4 de janeiro de 2027</div>
-        <a class="open"
-           href="https://store.playstation.com/pt-pt/search/amnesia%20the%20bunker"
-           target="_blank" rel="noopener">
-          Ver na PlayStation Store
-        </a>
-      </div>
-    </article>
-
-  </div>
+  <div id="psplus-games" class="grid"><div class="empty">A carregar jogos mensais do PS Plus…</div></div>
 
   <p style="font-size:12px;color:#a9b5ca;margin-top:12px">
-    A lista mensal é atualizada manualmente nesta versão do site.
+    A lista mensal é atualizada automaticamente quando a fonte oficial é reconhecida.
     <a href="https://blog.playstation.com/2026/11/25/playstation-plus-monthly-games-for-december-tony-hawks-pro-skater-34-dragon-ball-xenoverse-2-amnesia-the-bunker"
        target="_blank" rel="noopener">
       Anúncio oficial da PlayStation
@@ -501,8 +433,42 @@ document.getElementById("sort").addEventListener("change",e=>{
   render();
 });
 
-// CARREGAR OFERTAS
+// CARREGAR JOGOS PS PLUS DO FICHEIRO AUTOMÁTICO
+async function loadPSPlus(){
+  const target=document.getElementById("psplus-games");
+  try{
+    const response=await fetch("./psplus.json?ts="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error("psplus.json indisponível");
+    const data=await response.json();
+    const games=Array.isArray(data.games)?data.games:[];
+    if(!games.length)throw new Error("Ainda não há jogos PS Plus publicados no ficheiro");
+    target.innerHTML=games.map(g=>`
+      <article class="card">
+        <img src="${esc(g.image||"")}" alt="${esc(g.title)}" loading="lazy"
+             onerror="this.style.display='none'">
+        <div class="content">
+          <div class="platform">${esc(g.platform||"PS5 + PS4 · PS PLUS")}</div>
+          <h2>${esc(g.title)}</h2>
+          <div class="worth">Incluído no PS Plus</div>
+          <p class="desc">${esc(g.description||"Jogo mensal incluído no PlayStation Plus.")}</p>
+          <div class="end">${esc(g.endDate||data.endDate||"Consultar disponibilidade")}</div>
+          <a class="open" href="${esc(g.storeUrl||"https://store.playstation.com/pt-pt/")}" target="_blank" rel="noopener">
+            Ver na PlayStation Store
+          </a>
+        </div>
+      </article>`).join("");
+    const heading=document.querySelector("#psplus span");
+    if(heading&&data.month)heading.textContent=data.month;
+    const note=document.querySelector("#psplus > p");
+    if(note&&data.availabilityText)note.textContent=data.availabilityText;
+  }catch(error){
+    target.innerHTML='<div class="empty">Não foi possível carregar a lista PS Plus. Os jogos anteriores serão mantidos até existir uma atualização válida.</div>';
+  }
+}
+
+// CARREGAR OFERTAS E JOGOS PS PLUS
 load();
+loadPSPlus();
 
 </script>
 
