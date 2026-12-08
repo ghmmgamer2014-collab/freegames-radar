@@ -1,126 +1,478 @@
+
 <!doctype html>
 <html lang="pt-PT">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FreeGames Radar</title>
 <style>
-:root{color-scheme:dark;--bg:#090d18;--panel:#121a2b;--panel2:#18233a;--text:#f4f7ff;--muted:#a9b5ca;--accent:#8b7cff;--green:#57e3a2;--line:#26334d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2450 0,#090d18 55%);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif}
-header{padding:42px 20px 26px;text-align:center}header .logo{font-size:13px;letter-spacing:.18em;color:var(--green);font-weight:800}h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0}header p{color:var(--muted);max-width:650px;margin:12px auto}
-main{max-width:1120px;margin:auto;padding:0 18px 50px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 12px}.toolbar input,.toolbar select{background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px;font:inherit}.toolbar input{flex:1;min-width:210px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 16px;cursor:pointer}.tab.active{background:var(--accent);border-color:var(--accent);color:white}
-.status{color:var(--muted);font-size:14px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.card img{width:100%;height:155px;object-fit:cover;background:#202b42}.content{padding:16px;display:flex;flex-direction:column;flex:1}.platform{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:800}.card h2{font-size:19px;line-height:1.25;margin:7px 0 8px}.worth{font-weight:800;color:#ffd782}.desc{color:var(--muted);font-size:13px;margin:8px 0 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.end{font-size:12px;color:var(--muted);margin-top:auto;padding-bottom:12px}.open{display:block;text-align:center;text-decoration:none;background:var(--accent);color:white;font-weight:800;padding:11px;border-radius:11px}.empty{grid-column:1/-1;background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 18px 40px}a{color:#c6c0ff}
-@media(max-width:520px){header{padding-top:30px}.toolbar{display:grid}.toolbar input,.toolbar select{width:100%}}
-</style></head>
+:root{
+  color-scheme:dark;
+  --bg:#090d18;
+  --panel:#121a2b;
+  --panel2:#18233a;
+  --text:#f4f7ff;
+  --muted:#a9b5ca;
+  --accent:#8b7cff;
+  --green:#57e3a2;
+  --line:#26334d
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#1a2450 0,#090d18 55%);
+  color:var(--text);
+  font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif
+}
+header{padding:42px 20px 26px;text-align:center}
+header .logo{
+  font-size:13px;
+  letter-spacing:.18em;
+  color:var(--green);
+  font-weight:800
+}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0}
+header p{color:var(--muted);max-width:650px;margin:12px auto}
+main{max-width:1120px;margin:auto;padding:0 18px 50px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+.toolbar input,.toolbar select{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  color:var(--text);
+  padding:12px 14px;
+  font:inherit
+}
+.toolbar input{flex:1;min-width:210px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}
+.tab{
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--muted);
+  border-radius:999px;
+  padding:9px 16px;
+  cursor:pointer
+}
+.tab.active{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:white
+}
+.status{color:var(--muted);font-size:14px;margin:14px 0}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:16px
+}
+.card{
+  background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-width:0
+}
+.card img{
+  width:100%;
+  height:155px;
+  object-fit:cover;
+  background:#202b42
+}
+.content{padding:16px;display:flex;flex-direction:column;flex:1}
+.platform{
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--green);
+  font-weight:800
+}
+.card h2{font-size:19px;line-height:1.25;margin:7px 0 8px}
+.worth{font-weight:800;color:#ffd782}
+.desc{
+  color:var(--muted);
+  font-size:13px;
+  margin:8px 0 14px;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden
+}
+.end{font-size:12px;color:var(--muted);margin-top:auto;padding-bottom:12px}
+.open{
+  display:block;
+  text-align:center;
+  text-decoration:none;
+  background:var(--accent);
+  color:white;
+  font-weight:800;
+  padding:11px;
+  border-radius:11px
+}
+.empty{
+  grid-column:1/-1;
+  background:var(--panel);
+  border:1px dashed var(--line);
+  border-radius:16px;
+  padding:28px;
+  text-align:center;
+  color:var(--muted)
+}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 18px 40px}
+a{color:#c6c0ff}
+@media(max-width:520px){
+  header{padding-top:30px}
+  .toolbar{display:grid}
+  .toolbar input,.toolbar select{width:100%}
+}
+</style>
+</head>
+
 <body>
-<header><div class="logo">RADAR DE OFERTASg</div><h1>Jogos pagos.<br><span style="color:var(--green)">Grátis por tempo limitado.</span></h1><p>Encontra ofertas de jogos completos para PC e PS5. Os jogos free-to-play normais não entram nesta lista.</p></header>
+
+<header>
+  <div class="logo">RADAR DE OFERTAS</div>
+  <h1>Jogos pagos.<br>
+    <span style="color:var(--green)">Grátis por tempo limitado.</span>
+  </h1>
+  <p>Encontra ofertas de jogos completos para PC e PS5. Os jogos free-to-play normais não entram nesta lista.</p>
+</header>
+
 <main>
-<div class="toolbar"><input id="search" type="search" placeholder="Pesquisar um jogo…"><select id="sort"><option value="new">Mais recentes</option><option value="ending">A terminar primeiro</option></select></div>
-<nav class="tabs" aria-label="Plataforma"><button class="tab active" data-platform="all">Todas</button><button class="tab" data-platform="pc">PC</button><button class="tab" data-platform="ps5">PS5</button></nav>
-<div id="status" class="status">A procurar ofertas ativas…</div><section id="games" class="grid" aria-live="polite"></section>
+
+<div class="toolbar">
+  <input id="search" type="search" placeholder="Pesquisar um jogo…">
+  <select id="sort">
+    <option value="new">Mais recentes</option>
+    <option value="ending">A terminar primeiro</option>
+  </select>
+</div>
+
+<!-- FILTROS -->
+<nav class="tabs" aria-label="Plataforma">
+  <button class="tab active" data-platform="all">Todas</button>
+  <button class="tab" data-platform="pc">PC</button>
+  <button class="tab" data-platform="ps5">PS5</button>
+  <button class="tab" data-platform="psplus">PS5 + PS Plus</button>
+</nav>
+
+<div id="status" class="status">A procurar ofertas ativas…</div>
+<section id="games" class="grid" aria-live="polite"></section>
+
 </main>
 
-<section id="psplus" style="margin-top:42px">
- <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
-  <h2 style="font-size:27px;margin:0">🎮 Jogos mensais do PS Plus</h2>
-  <span style="font-size:12px;color:#57e3a2;border:1px solid #26334d;border-radius:999px;padding:5px 10px">Dezembro 2026</span>
- </div>
- <p style="color:#a9b5ca;margin:6px 0 18px">Disponíveis para adicionar à biblioteca de 1 de dezembro de 2026 a 4 de janeiro de 2027. É necessária uma subscrição PlayStation Plus ativa para jogar.</p>
- <div class="grid">
-  <article class="card"><div class="content">
-   <div class="platform">PS5 + PS4 · PS PLUS</div>
-   <h2>Tony Hawk’s Pro Skater 3+4 – Edição Cross-Gen</h2>
-   <p class="desc">Jogo mensal incluído no alinhamento de dezembro do PlayStation Plus.</p>
-   <div class="end">Disponível até 4 de janeiro de 2027</div>
-   <a class="open" href="https://store.playstation.com/pt-pt/search/tony%20hawk%20pro%20skater%203%204" target="_blank" rel="noopener">Ver na PlayStation Store</a>
-  </div></article>
-  <article class="card"><div class="content">
-   <div class="platform">PS5 + PS4 · PS PLUS</div>
-   <h2>Dragon Ball Xenoverse 2</h2>
-   <p class="desc">Jogo mensal incluído no alinhamento de dezembro do PlayStation Plus.</p>
-   <div class="end">Disponível até 4 de janeiro de 2027</div>
-   <a class="open" href="https://store.playstation.com/pt-pt/search/dragon%20ball%20xenoverse%202" target="_blank" rel="noopener">Ver na PlayStation Store</a>
-  </div></article>
-  <article class="card"><div class="content">
-   <div class="platform">PS4 · PS PLUS (não é versão PS5)</div>
-   <h2>Amnesia: The Bunker</h2>
-   <p class="desc">Jogo mensal incluído no alinhamento de dezembro do PlayStation Plus. Esta oferta é para a versão PS4.</p>
-   <div class="end">Disponível até 4 de janeiro de 2027</div>
-   <a class="open" href="https://store.playstation.com/pt-pt/search/amnesia%20the%20bunker" target="_blank" rel="noopener">Ver na PlayStation Store</a>
-  </div></article>
- </div>
- <p style="font-size:12px;color:#a9b5ca;margin-top:12px">A lista mensal é atualizada manualmente nesta versão do site. Consulta o <a href="https://blog.playstation.com/2026/11/25/playstation-plus-monthly-games-for-december-tony-hawks-pro-skater-34-dragon-ball-xenoverse-2-amnesia-the-bunker" target="_blank" rel="noopener">anúncio oficial da Sony</a> para confirmar datas e disponibilidade em Portugal.</p>
+<!-- JOGOS MENSAIS DO PS PLUS -->
+<section id="psplus" style="max-width:1120px;margin:42px auto 50px;padding:0 18px;display:none">
+
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+    <h2 style="font-size:27px;margin:0">🎮 Jogos mensais do PS Plus</h2>
+    <span style="font-size:12px;color:#57e3a2;border:1px solid #26334d;border-radius:999px;padding:5px 10px">
+      Dezembro 2026
+    </span>
+  </div>
+
+  <p style="color:#a9b5ca;margin:6px 0 18px">
+    Disponíveis para adicionar à biblioteca de 1 de dezembro de 2026 a 4 de janeiro de 2027. É necessária uma subscrição PlayStation Plus ativa para jogar.
+  </p>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="content">
+        <div class="platform">PS5 + PS4 · PS PLUS</div>
+        <h2>Tony Hawk’s Pro Skater 3+4 – Edição Cross-Gen</h2>
+        <p class="desc">Jogo mensal incluído no alinhamento de dezembro do PlayStation Plus.</p>
+        <div class="end">Disponível até 4 de janeiro de 2027</div>
+        <a class="open" href="https://store.playstation.com/pt-pt/search/tony%20hawk%20pro%20skater%203%204" target="_blank" rel="noopener">
+          Ver na PlayStation Store
+        </a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="content">
+        <div class="platform">PS5 + PS4 · PS PLUS</div>
+        <h2>Dragon Ball Xenoverse 2</h2>
+        <p class="desc">Jogo mensal incluído no alinhamento de dezembro do PlayStation Plus.</p>
+        <div class="end">Disponível até 4 de janeiro de 2027</div>
+        <a class="open" href="https://store.playstation.com/pt-pt/search/dragon%20ball%20xenoverse%202" target="_blank" rel="noopener">
+          Ver na PlayStation Store
+        </a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="content">
+        <div class="platform">PS4 · PS PLUS (não é versão PS5)</div>
+        <h2>Amnesia: The Bunker</h2>
+        <p class="desc">Jogo mensal incluído no alinhamento de dezembro do PlayStation Plus. Esta oferta é para a versão PS4.</p>
+        <div class="end">Disponível até 4 de janeiro de 2027</div>
+        <a class="open" href="https://store.playstation.com/pt-pt/search/amnesia%20the%20bunker" target="_blank" rel="noopener">
+          Ver na PlayStation Store
+        </a>
+      </div>
+    </article>
+
+  </div>
+
+  <p style="font-size:12px;color:#a9b5ca;margin-top:12px">
+    A lista mensal é atualizada manualmente nesta versão do site. Consulta o
+    <a href="https://blog.playstation.com/2026/11/25/playstation-plus-monthly-games-for-december-tony-hawks-pro-skater-34-dragon-ball-xenoverse-2-amnesia-the-bunker" target="_blank" rel="noopener">
+      anúncio oficial da Sony
+    </a>
+    para confirmar datas e disponibilidade em Portugal.
+  </p>
+
 </section>
 
-<footer>Dados de ofertas fornecidos pela <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Confirma sempre as condições e a região na loja antes de resgatar.</footer>
+<footer>
+  Dados de ofertas fornecidos pela
+  <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>.
+  Confirma sempre as condições e a região na loja antes de resgatar.
+</footer>
+
 <script>
 const BASE="https://www.gamerpower.com/api/giveaways";
-const state={platform:"all",search:"",sort:"new",games:[]};
-const statusEl=document.getElementById("status"),grid=document.getElementById("games");
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const state={
+  platform:"all",
+  search:"",
+  sort:"new",
+  games:[]
+};
+
+const statusEl=document.getElementById("status");
+const grid=document.getElementById("games");
+const psplusSection=document.getElementById("psplus");
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+}[c]));
+
 function normalizePlatforms(g){
- let raw=g.platforms??g.platform??[];
- if(Array.isArray(raw)) raw=raw.join(", ");
- return String(raw).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  let raw=g.platforms??g.platform??[];
+  if(Array.isArray(raw))raw=raw.join(", ");
+  return String(raw).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 }
+
 function platformNames(g){
- const p=normalizePlatforms(g),out=[];
- if(/(^|[, ]|\b)(pc|steam|epic games store|gog|itch\.io)([, ]|\b)/i.test(p))out.push("pc");
- if(/playstation\s*5|\bps5\b/i.test(p))out.push("ps5");
- return out;
+  const p=normalizePlatforms(g),out=[];
+
+  if(/(^|[, ]|\b)(pc|steam|epic games store|gog|itch\.io)([, ]|\b)/i.test(p))
+    out.push("pc");
+
+  if(/playstation\s*5|\bps5\b/i.test(p))
+    out.push("ps5");
+
+  return out;
 }
+
 function asArray(data){
- if(Array.isArray(data))return data;
- if(Array.isArray(data?.giveaways))return data.giveaways;
- if(data && data.title)return [data];
- return [];
+  if(Array.isArray(data))return data;
+  if(Array.isArray(data?.giveaways))return data.giveaways;
+  if(data&&data.title)return [data];
+  return [];
 }
+
 function dateLabel(value){
- if(!value||String(value).toLowerCase()==="n/a")return "Prazo não indicado";
- const d=new Date(value.replace?.(" ","T")+"Z");
- return Number.isNaN(d.getTime())?"Prazo: "+value:"Termina: "+d.toLocaleString("pt-PT",{dateStyle:"medium",timeStyle:"short"});
+  if(!value||String(value).toLowerCase()==="n/a")
+    return "Prazo não indicado";
+
+  const d=new Date(value.replace?.(" ","T")+"Z");
+
+  return Number.isNaN(d.getTime())
+    ?"Prazo: "+value
+    :"Termina: "+d.toLocaleString("pt-PT",{dateStyle:"medium",timeStyle:"short"});
 }
+
 function filtered(){
- let items=state.games.filter(g=>platformNames(g).includes(state.platform==="all"?"pc":state.platform) || (state.platform==="all"&&platformNames(g).includes("ps5")));
- if(state.platform==="all")items=state.games;
- else items=items.filter(g=>platformNames(g).includes(state.platform));
- items=items.filter(g=>(g.title||"").toLowerCase().includes(state.search));
- items.sort((a,b)=>state.sort==="ending"?(Date.parse(a.end_date)||Infinity)-(Date.parse(b.end_date)||Infinity):(Date.parse(b.published_date)||0)-(Date.parse(a.published_date)||0));
- return items;
+  let items=state.games;
+
+  if(state.platform!=="all"){
+    items=items.filter(g=>platformNames(g).includes(state.platform));
+  }
+
+  items=items.filter(g=>
+    (g.title||"").toLowerCase().includes(state.search)
+  );
+
+  items.sort((a,b)=>
+    state.sort==="ending"
+      ?(Date.parse(a.end_date)||Infinity)-(Date.parse(b.end_date)||Infinity)
+      :(Date.parse(b.published_date)||0)-(Date.parse(a.published_date)||0)
+  );
+
+  return items;
 }
+
 function render(){
- const items=filtered();
- statusEl.textContent=`${items.length} oferta(s) de jogos completos encontrada(s) para ${state.platform==="all"?"PC e PS5":state.platform.toUpperCase()}.`;
- if(!items.length){grid.innerHTML=`<div class="empty">Não há ofertas de jogos completos ${state.platform==="ps5"?"para PS5":state.platform==="pc"?"para PC":"para estas plataformas"} registadas na fonte neste momento. As ofertas de DLC e extras são excluídas.</div>`;return;}
- grid.innerHTML=items.map(g=>{
-  const label=platformNames(g).map(p=>p.toUpperCase()).join(" + ");
-  const url=g.open_giveaway_url||g.open_giveaway||g.claim_url||g.gamerpower_url||"#";
-  return `<article class="card">${g.thumbnail?`<img src="${esc(g.thumbnail)}" alt="" loading="lazy">`:""}<div class="content"><div class="platform">${label}</div><h2>${esc(g.title)}</h2><div class="worth">${esc(g.worth&&g.worth!=="N/A"?"Valor habitual indicado: "+g.worth:"Oferta gratuita")}</div><p class="desc">${esc(g.description||g.short_description||"Jogo completo temporariamente gratuito. Consulta a página da oferta para ver as condições.")}</p><div class="end">${esc(dateLabel(g.end_date))}</div><a class="open" href="${esc(url)}" target="_blank" rel="noopener">Ver oferta / resgatar</a></div></article>`;
- }).join("");
+
+  // MODO PS5 + PS PLUS
+  const isPsPlus=state.platform==="psplus";
+
+  psplusSection.style.display=isPsPlus?"block":"none";
+  statusEl.style.display=isPsPlus?"none":"block";
+  grid.style.display=isPsPlus?"none":"grid";
+
+  // Não mostrar ofertas normais quando o filtro PS Plus está ativo.
+  if(isPsPlus)return;
+
+  const items=filtered();
+
+  statusEl.textContent=
+    `${items.length} oferta(s) de jogos completos encontrada(s) para ${
+      state.platform==="all"?"PC e PS5":state.platform.toUpperCase()
+    }.`;
+
+  if(!items.length){
+    grid.innerHTML=`
+      <div class="empty">
+        Não há ofertas de jogos completos ${
+          state.platform==="ps5"?"para PS5":
+          state.platform==="pc"?"para PC":
+          "para estas plataformas"
+        } registadas na fonte neste momento.
+        As ofertas de DLC e extras são excluídas.
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML=items.map(g=>{
+
+    const label=platformNames(g).map(p=>p.toUpperCase()).join(" + ");
+
+    const url=
+      g.open_giveaway_url||
+      g.open_giveaway||
+      g.claim_url||
+      g.gamerpower_url||
+      "#";
+
+    return `
+      <article class="card">
+        ${g.thumbnail
+          ?`<img src="${esc(g.thumbnail)}" alt="" loading="lazy">`
+          :""}
+
+        <div class="content">
+          <div class="platform">${label}</div>
+
+          <h2>${esc(g.title)}</h2>
+
+          <div class="worth">
+            ${esc(g.worth&&g.worth!=="N/A"
+              ?"Valor habitual indicado: "+g.worth
+              :"Oferta gratuita")}
+          </div>
+
+          <p class="desc">
+            ${esc(g.description||g.short_description||
+              "Jogo completo temporariamente gratuito. Consulta a página da oferta para ver as condições.")}
+          </p>
+
+          <div class="end">${esc(dateLabel(g.end_date))}</div>
+
+          <a class="open" href="${esc(url)}" target="_blank" rel="noopener">
+            Ver oferta / resgatar
+          </a>
+        </div>
+      </article>`;
+  }).join("");
 }
+
 async function fetchPlatform(platform){
- const response=await fetch(`${BASE}?platform=${platform}&type=game`,{cache:"no-store"});
- if(!response.ok)throw new Error(`Erro ${response.status} ao consultar ${platform}`);
- return asArray(await response.json());
+  const response=await fetch(
+    `${BASE}?platform=${platform}&type=game`,
+    {cache:"no-store"}
+  );
+
+  if(!response.ok)
+    throw new Error(`Erro ${response.status} ao consultar ${platform}`);
+
+  return asArray(await response.json());
 }
+
 async function load(){
- statusEl.textContent="A procurar ofertas de PC e PS5…";
- try{
-  const results=await Promise.allSettled([fetchPlatform("pc"),fetchPlatform("ps5")]);
-  const all=[];
-  results.forEach(r=>{if(r.status==="fulfilled")all.push(...r.value);});
-  const unique=new Map(all.map(g=>[String(g.id??g.title),g]));
-  state.games=[...unique.values()].filter(g=>String(g.type||"game").toLowerCase()==="game");
-  if(results.every(r=>r.status==="rejected"))throw new Error("As duas consultas falharam");
-  render();
-  if(results.some(r=>r.status==="rejected"))statusEl.textContent+=" (Uma das fontes não respondeu.)";
- }catch(e){
-  statusEl.textContent="Não foi possível carregar as ofertas. Verifica a ligação e tenta novamente.";
-  grid.innerHTML='<div class="empty">A fonte de ofertas não respondeu. Recarrega a página mais tarde.</div>';
- }
+
+  statusEl.textContent="A procurar ofertas de PC e PS5…";
+
+  try{
+
+    const results=await Promise.allSettled([
+      fetchPlatform("pc"),
+      fetchPlatform("ps5")
+    ]);
+
+    const all=[];
+
+    results.forEach(r=>{
+      if(r.status==="fulfilled")
+        all.push(...r.value);
+    });
+
+    const unique=new Map(
+      all.map(g=>[String(g.id??g.title),g])
+    );
+
+    state.games=[...unique.values()].filter(g=>
+      String(g.type||"game").toLowerCase()==="game"
+    );
+
+    if(results.every(r=>r.status==="rejected"))
+      throw new Error("As duas consultas falharam");
+
+    render();
+
+    if(results.some(r=>r.status==="rejected"))
+      statusEl.textContent+=" (Uma das fontes não respondeu.)";
+
+  }catch(e){
+
+    statusEl.textContent=
+      "Não foi possível carregar as ofertas. Verifica a ligação e tenta novamente.";
+
+    grid.innerHTML=`
+      <div class="empty">
+        A fonte de ofertas não respondeu. Recarrega a página mais tarde.
+      </div>`;
+  }
 }
-document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));state.platform=btn.dataset.platform;render();}));
-document.getElementById("search").addEventListener("input",e=>{state.search=e.target.value.toLowerCase().trim();render();});
-document.getElementById("sort").addEventListener("change",e=>{state.sort=e.target.value;render();});
+
+// FUNCIONAMENTO DOS QUATRO FILTROS
+document.querySelectorAll(".tab").forEach(btn=>{
+
+  btn.addEventListener("click",()=>{
+
+    document.querySelectorAll(".tab").forEach(b=>
+      b.classList.toggle("active",b===btn)
+    );
+
+    state.platform=btn.dataset.platform;
+
+    render();
+  });
+});
+
+// PESQUISA
+document.getElementById("search").addEventListener("input",e=>{
+  state.search=e.target.value.toLowerCase().trim();
+  render();
+});
+
+// ORDENAÇÃO
+document.getElementById("sort").addEventListener("change",e=>{
+  state.sort=e.target.value;
+  render();
+});
+
+// CARREGAR OFERTAS
 load();
-</script></body></html>
+
+</script>
+
+</body>
+</html>
