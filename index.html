@@ -190,7 +190,7 @@ a{color:#c6c0ff}
 
 
 <footer>
-  <strong>Fontes automáticas:</strong> GamerPower e Epic Games Store.<br>
+  <strong>Fontes automáticas:</strong> GamerPower, Epic Games Store e Steam.<br>
   <strong>Fontes adicionais para consulta:</strong>
   <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a> ·
   <a href="https://store.epicgames.com/pt-PT/free-games" target="_blank" rel="noopener">Epic Games Store</a> ·
@@ -198,7 +198,7 @@ a{color:#c6c0ff}
   <a href="https://store.playstation.com/pt-pt/" target="_blank" rel="noopener">PlayStation Store</a> ·
   <a href="https://blog.playstation.com/category/ps-plus/" target="_blank" rel="noopener">PlayStation Blog</a>.
   <br><br>
-  A Epic é consultada automaticamente para PC. SteamDB é uma fonte independente de acompanhamento, não está ligada ao carregamento automático. Para PS5, a GamerPower é a fonte automática disponível; a PlayStation Store e o Blog servem para confirmar região, edição e condições.
+  Para PC, o site consulta GamerPower, Epic Games Store e Steam. A Steam só entra quando a página oficial identifica a oferta como “Free to keep”, excluindo free-to-play e fins de semana gratuitos. SteamDB continua disponível para consulta, sem recolha automática. Para PS5, a GamerPower é a fonte automática disponível; a PlayStation Store e o Blog servem para confirmar região, edição e condições.
   Só entram jogos completos pagos que possam ser resgatados por 0€ durante um período limitado. Free-to-play, DLC e fins de semana gratuitos são excluídos.
 </footer>
 
@@ -378,6 +378,9 @@ async function load(){
       fetchPlatform("ps5"),
       fetch("./pc-extra.json?ts="+Date.now(),{cache:"no-store"})
         .then(r=>{if(!r.ok)throw new Error("Epic extra indisponível");return r.json();})
+        .then(data=>Array.isArray(data.games)?data.games:[]),
+      fetch("./steam-extra.json?ts="+Date.now(),{cache:"no-store"})
+        .then(r=>{if(!r.ok)throw new Error("Steam extra indisponível");return r.json();})
         .then(data=>Array.isArray(data.games)?data.games:[])
     ]);
 
