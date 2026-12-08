@@ -45,6 +45,9 @@ def main():
         title = heading_text.rsplit("|", 1)[0].strip(" –—-")
         if not title:
             continue
+        # A edição mensal de Amnesia: The Bunker é apenas PS4, não a incluir.
+        if title.lower() == "amnesia: the bunker":
+            continue
 
         description = ""
         image_url = ""
