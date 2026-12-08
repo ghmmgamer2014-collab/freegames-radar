@@ -1,10 +1,8 @@
 <!doctype html>
 <html lang="pt-PT">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FreeGames Radar</title>
-<meta name="description" content="Descobre jogos completos temporariamente gratuitos para PC e PS5.">
 <style>
 :root{color-scheme:dark;--bg:#090d18;--panel:#121a2b;--panel2:#18233a;--text:#f4f7ff;--muted:#a9b5ca;--accent:#8b7cff;--green:#57e3a2;--line:#26334d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2450 0,#090d18 55%);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif}
@@ -13,103 +11,83 @@ main{max-width:1120px;margin:auto;padding:0 18px 50px}.toolbar{display:flex;gap:
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 16px;cursor:pointer}.tab.active{background:var(--accent);border-color:var(--accent);color:white}
 .status{color:var(--muted);font-size:14px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.card img{width:100%;height:155px;object-fit:cover;background:#202b42}.content{padding:16px;display:flex;flex-direction:column;flex:1}.platform{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:800}.card h2{font-size:19px;line-height:1.25;margin:7px 0 8px}.worth{font-weight:800;color:#ffd782}.desc{color:var(--muted);font-size:13px;margin:8px 0 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.end{font-size:12px;color:var(--muted);margin-top:auto;padding-bottom:12px}.open{display:block;text-align:center;text-decoration:none;background:var(--accent);color:white;font-weight:800;padding:11px;border-radius:11px}.empty{grid-column:1/-1;background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 18px 40px}a{color:#c6c0ff}
 @media(max-width:520px){header{padding-top:30px}.toolbar{display:grid}.toolbar input,.toolbar select{width:100%}}
-</style>
-</head>
+</style></head>
 <body>
-<header>
- <div class="logo">RADAR DE OFERTAS</div>
- <h1>Jogos pagos.<br><span style="color:var(--green)">Grátis por tempo limitado.</span></h1>
- <p>Encontra ofertas de jogos completos para PC e PS5. Os jogos free-to-play normais não entram nesta lista.</p>
-</header>
+<header><div class="logo">RADAR DE OFERTAS</div><h1>Jogos pagos.<br><span style="color:var(--green)">Grátis por tempo limitado.</span></h1><p>Encontra ofertas de jogos completos para PC e PS5. Os jogos free-to-play normais não entram nesta lista.</p></header>
 <main>
- <div class="toolbar">
-  <input id="search" type="search" placeholder="Pesquisar um jogo…">
-  <select id="sort"><option value="new">Mais recentes</option><option value="ending">A terminar primeiro</option></select>
- </div>
- <nav class="tabs" aria-label="Plataforma">
-  <button class="tab active" data-platform="all">Todas</button>
-  <button class="tab" data-platform="pc">PC</button>
-  <button class="tab" data-platform="ps5">PS5</button>
- </nav>
- <div id="status" class="status">A procurar ofertas ativas…</div>
- <section id="games" class="grid" aria-live="polite"></section>
+<div class="toolbar"><input id="search" type="search" placeholder="Pesquisar um jogo…"><select id="sort"><option value="new">Mais recentes</option><option value="ending">A terminar primeiro</option></select></div>
+<nav class="tabs" aria-label="Plataforma"><button class="tab active" data-platform="all">Todas</button><button class="tab" data-platform="pc">PC</button><button class="tab" data-platform="ps5">PS5</button></nav>
+<div id="status" class="status">A procurar ofertas ativas…</div><section id="games" class="grid" aria-live="polite"></section>
 </main>
-<footer>
- Dados de ofertas fornecidos pela <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>.
- Confirma sempre as condições e a região na loja antes de resgatar.
-</footer>
+<footer>Dados de ofertas fornecidos pela <a href="https://www.gamerpower.com/" target="_blank" rel="noopener">GamerPower</a>. Confirma sempre as condições e a região na loja antes de resgatar.</footer>
 <script>
-const API = "https://www.gamerpower.com/api/giveaways?type=game";
-const state = {platform:"all", search:"", sort:"new", games:[]};
-const statusEl = document.getElementById("status");
-const grid = document.getElementById("games");
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BASE="https://www.gamerpower.com/api/giveaways";
+const state={platform:"all",search:"",sort:"new",games:[]};
+const statusEl=document.getElementById("status"),grid=document.getElementById("games");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function normalizePlatforms(g){
+ let raw=g.platforms??g.platform??[];
+ if(Array.isArray(raw)) raw=raw.join(", ");
+ return String(raw).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
 function platformNames(g){
- const p = String(g.platforms || "").toLowerCase();
- const found=[];
- if (/(pc|steam|epic|gog|itch)/.test(p)) found.push("pc");
- if (/(playstation 5|ps5)/.test(p)) found.push("ps5");
- return found;
+ const p=normalizePlatforms(g),out=[];
+ if(/(^|[, ]|\b)(pc|steam|epic games store|gog|itch\.io)([, ]|\b)/i.test(p))out.push("pc");
+ if(/playstation\s*5|\bps5\b/i.test(p))out.push("ps5");
+ return out;
+}
+function asArray(data){
+ if(Array.isArray(data))return data;
+ if(Array.isArray(data?.giveaways))return data.giveaways;
+ if(data && data.title)return [data];
+ return [];
 }
 function dateLabel(value){
- if(!value || value.toLowerCase()==="n/a") return "Prazo não indicado";
- const d=new Date(value);
- return Number.isNaN(d.getTime()) ? "Prazo: "+value : "Termina: "+d.toLocaleString("pt-PT",{dateStyle:"medium",timeStyle:"short"});
+ if(!value||String(value).toLowerCase()==="n/a")return "Prazo não indicado";
+ const d=new Date(value.replace?.(" ","T")+"Z");
+ return Number.isNaN(d.getTime())?"Prazo: "+value:"Termina: "+d.toLocaleString("pt-PT",{dateStyle:"medium",timeStyle:"short"});
 }
 function filtered(){
- let items=state.games.filter(g=>{
-  const platforms=platformNames(g);
-  return platforms.includes("pc") || platforms.includes("ps5");
- }).filter(g=>state.platform==="all" || platformNames(g).includes(state.platform))
- .filter(g=>(g.title||"").toLowerCase().includes(state.search));
- if(state.sort==="ending") items.sort((a,b)=>{
-  const da=Date.parse(a.end_date)||Infinity, db=Date.parse(b.end_date)||Infinity; return da-db;
- });
- else items.sort((a,b)=>(Date.parse(b.published_date)||0)-(Date.parse(a.published_date)||0));
+ let items=state.games.filter(g=>platformNames(g).includes(state.platform==="all"?"pc":state.platform) || (state.platform==="all"&&platformNames(g).includes("ps5")));
+ if(state.platform==="all")items=state.games;
+ else items=items.filter(g=>platformNames(g).includes(state.platform));
+ items=items.filter(g=>(g.title||"").toLowerCase().includes(state.search));
+ items.sort((a,b)=>state.sort==="ending"?(Date.parse(a.end_date)||Infinity)-(Date.parse(b.end_date)||Infinity):(Date.parse(b.published_date)||0)-(Date.parse(a.published_date)||0));
  return items;
 }
 function render(){
  const items=filtered();
- statusEl.textContent=`${items.length} oferta(s) encontrada(s). Atualiza automaticamente quando abres ou recarregas a página.`;
- if(!items.length){grid.innerHTML='<div class="empty">Não foram encontradas ofertas para este filtro. Experimenta outra plataforma ou volta mais tarde.</div>';return;}
+ statusEl.textContent=`${items.length} oferta(s) de jogos completos encontrada(s) para ${state.platform==="all"?"PC e PS5":state.platform.toUpperCase()}.`;
+ if(!items.length){grid.innerHTML=`<div class="empty">Não há ofertas de jogos completos ${state.platform==="ps5"?"para PS5":state.platform==="pc"?"para PC":"para estas plataformas"} registadas na fonte neste momento. As ofertas de DLC e extras são excluídas.</div>`;return;}
  grid.innerHTML=items.map(g=>{
-  const plats=platformNames(g);
-  const label=plats.map(p=>p==="pc"?"PC":"PS5").join(" + ");
-  const url=g.open_giveaway_url || g.gamerpower_url || "#";
-  const image=g.thumbnail || "";
-  return `<article class="card">
-   ${image?`<img src="${esc(image)}" alt="" loading="lazy">`:""}
-   <div class="content">
-    <div class="platform">${label}</div>
-    <h2>${esc(g.title)}</h2>
-    <div class="worth">${esc(g.worth && g.worth!=="N/A" ? "Valor habitual indicado: "+g.worth : "Oferta gratuita")}</div>
-    <p class="desc">${esc(g.description || "Jogo completo temporariamente gratuito. Consulta a página da oferta para ver as condições.")}</p>
-    <div class="end">${esc(dateLabel(g.end_date))}</div>
-    <a class="open" href="${esc(url)}" target="_blank" rel="noopener">Ver oferta / resgatar</a>
-   </div>
-  </article>`;
+  const label=platformNames(g).map(p=>p.toUpperCase()).join(" + ");
+  const url=g.open_giveaway_url||g.open_giveaway||g.claim_url||g.gamerpower_url||"#";
+  return `<article class="card">${g.thumbnail?`<img src="${esc(g.thumbnail)}" alt="" loading="lazy">`:""}<div class="content"><div class="platform">${label}</div><h2>${esc(g.title)}</h2><div class="worth">${esc(g.worth&&g.worth!=="N/A"?"Valor habitual indicado: "+g.worth:"Oferta gratuita")}</div><p class="desc">${esc(g.description||g.short_description||"Jogo completo temporariamente gratuito. Consulta a página da oferta para ver as condições.")}</p><div class="end">${esc(dateLabel(g.end_date))}</div><a class="open" href="${esc(url)}" target="_blank" rel="noopener">Ver oferta / resgatar</a></div></article>`;
  }).join("");
 }
+async function fetchPlatform(platform){
+ const response=await fetch(`${BASE}?platform=${platform}&type=game`,{cache:"no-store"});
+ if(!response.ok)throw new Error(`Erro ${response.status} ao consultar ${platform}`);
+ return asArray(await response.json());
+}
 async function load(){
- statusEl.textContent="A procurar ofertas ativas…";
+ statusEl.textContent="A procurar ofertas de PC e PS5…";
  try{
-  const response=await fetch(API,{cache:"no-store"});
-  if(!response.ok) throw new Error("Resposta da API: "+response.status);
-  const data=await response.json();
-  state.games=Array.isArray(data)?data:(Array.isArray(data?.giveaways)?data.giveaways:[]);
+  const results=await Promise.allSettled([fetchPlatform("pc"),fetchPlatform("ps5")]);
+  const all=[];
+  results.forEach(r=>{if(r.status==="fulfilled")all.push(...r.value);});
+  const unique=new Map(all.map(g=>[String(g.id??g.title),g]));
+  state.games=[...unique.values()].filter(g=>String(g.type||"game").toLowerCase()==="game");
+  if(results.every(r=>r.status==="rejected"))throw new Error("As duas consultas falharam");
   render();
+  if(results.some(r=>r.status==="rejected"))statusEl.textContent+=" (Uma das fontes não respondeu.)";
  }catch(e){
-  statusEl.textContent="Não foi possível carregar as ofertas agora. Verifica a ligação à internet e tenta novamente.";
+  statusEl.textContent="Não foi possível carregar as ofertas. Verifica a ligação e tenta novamente.";
   grid.innerHTML='<div class="empty">A fonte de ofertas não respondeu. Recarrega a página mais tarde.</div>';
  }
 }
-document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
- document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));
- state.platform=btn.dataset.platform;render();
-}));
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));state.platform=btn.dataset.platform;render();}));
 document.getElementById("search").addEventListener("input",e=>{state.search=e.target.value.toLowerCase().trim();render();});
 document.getElementById("sort").addEventListener("change",e=>{state.sort=e.target.value;render();});
 load();
-</script>
-</body>
-</html>
+</script></body></html>
